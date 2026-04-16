@@ -2,6 +2,7 @@ package task
 
 import (
 	"context"
+	"time"
 
 	taskdomain "example.com/taskservice/internal/domain/task"
 )
@@ -26,10 +27,14 @@ type CreateInput struct {
 	Title       string
 	Description string
 	Status      taskdomain.Status
+	ScheduledAt *time.Time
+	Recurrence  *taskdomain.Recurrence
 }
 
 type UpdateInput struct {
 	Title       string
 	Description string
 	Status      taskdomain.Status
+	ScheduledAt *time.Time
+	Recurrence  *taskdomain.Recurrence
 }
