@@ -111,6 +111,7 @@
               }
             }
           },
+          "204": { "description": "Task deleted (no recurrence or no next due date)" },
           "400": { "$ref": "#/components/responses/BadRequest" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
@@ -169,6 +170,42 @@
             "type": "string",
             "enum": ["new", "in_progress", "done"],
             "example": "new"
+          },
+          "scheduled_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-16T00:00:00Z"
+          },
+          "recurrence": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["daily", "monthly_days", "monthly_parity", "on_dates"],
+                "example": "daily"
+              },
+              "every_n_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 400,
+                "example": 2
+              },
+              "days_of_month": {
+                "type": "array",
+                "items": { "type": "integer", "minimum": 1, "maximum": 30 },
+                "example": [1, 15, 25]
+              },
+              "parity": {
+                "type": "string",
+                "enum": ["even", "odd"],
+                "example": "even"
+              },
+              "dates": {
+                "type": "array",
+                "items": { "type": "string", "example": "2026-04-20" }
+              }
+            }
           }
         }
       },
@@ -188,6 +225,42 @@
             "type": "string",
             "enum": ["new", "in_progress", "done"],
             "example": "in_progress"
+          },
+          "scheduled_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-16T00:00:00Z"
+          },
+          "recurrence": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["daily", "monthly_days", "monthly_parity", "on_dates"],
+                "example": "daily"
+              },
+              "every_n_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 400,
+                "example": 2
+              },
+              "days_of_month": {
+                "type": "array",
+                "items": { "type": "integer", "minimum": 1, "maximum": 30 },
+                "example": [1, 15, 25]
+              },
+              "parity": {
+                "type": "string",
+                "enum": ["even", "odd"],
+                "example": "even"
+              },
+              "dates": {
+                "type": "array",
+                "items": { "type": "string", "example": "2026-04-20" }
+              }
+            }
           }
         }
       },
@@ -204,6 +277,42 @@
             "type": "string",
             "enum": ["new", "in_progress", "done"],
             "example": "new"
+          },
+          "scheduled_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-04-16T00:00:00Z"
+          },
+          "recurrence": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["daily", "monthly_days", "monthly_parity", "on_dates"],
+                "example": "daily"
+              },
+              "every_n_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 400,
+                "example": 2
+              },
+              "days_of_month": {
+                "type": "array",
+                "items": { "type": "integer", "minimum": 1, "maximum": 30 },
+                "example": [1, 15, 25]
+              },
+              "parity": {
+                "type": "string",
+                "enum": ["even", "odd"],
+                "example": "even"
+              },
+              "dates": {
+                "type": "array",
+                "items": { "type": "string", "example": "2026-04-20" }
+              }
+            }
           },
           "created_at": {
             "type": "string",
